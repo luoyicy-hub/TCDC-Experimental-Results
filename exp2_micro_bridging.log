@@ -1,0 +1,20 @@
+
+=== [EXP 2] Unified 100%-Real-Kernel Single-Stream Microbenchmark (30 runs + 3 warmup, RTX 4090) ===
+  [TCDC       full   b= 3 PBS= 2] decomp=  0.00 | recomp+relu= 55.91 | total= 55.91 +- 0.01 ms | exact=30/30
+  [Unfused    full   b= 3 PBS= 3] decomp=  0.00 | sml_relu= 56.16 | lift= 27.56 | total= 83.71 +- 0.03 ms | exact=30/30
+  [REDsec-Seq full   b= 3 PBS= 7] bin= 84.54 | and= 56.97 | unbin= 54.51 | total=196.03 +- 0.03 ms | exact=30/30
+  [TCDC       full   b= 5 PBS= 8] decomp=111.74 | recomp+relu=110.58 | total=222.32 +- 0.02 ms | exact=30/30
+  [Unfused    full   b= 5 PBS=10] decomp=111.78 | sml_relu=111.28 | lift= 54.93 | total=277.99 +- 0.04 ms | exact=30/30
+  [REDsec-Seq full   b= 5 PBS=13] bin=140.87 | and=113.96 | unbin=108.88 | total=363.72 +- 0.04 ms | exact=30/30
+  [TCDC       full   b= 7 PBS=12] decomp=167.38 | recomp+relu=165.79 | total=333.17 +- 0.03 ms | exact=30/30
+  [Unfused    full   b= 7 PBS=15] decomp=167.39 | sml_relu=166.86 | lift= 82.34 | total=416.58 +- 0.04 ms | exact=30/30
+  [REDsec-Seq full   b= 7 PBS=19] bin=197.16 | and=170.93 | unbin=163.24 | total=531.33 +- 0.04 ms | exact=30/30
+  [TCDC       full   b= 9 PBS=16] decomp=223.01 | recomp+relu=220.99 | total=444.00 +- 0.03 ms | exact=30/30
+  [Unfused    full   b= 9 PBS=20] decomp=223.01 | sml_relu=222.48 | lift=109.72 | total=555.21 +- 0.05 ms | exact=30/30
+  [REDsec-Seq full   b= 9 PBS=25] bin=253.48 | and=227.94 | unbin=217.58 | total=699.00 +- 0.04 ms | exact=30/30
+  [TCDC       full   b=11 PBS=20] decomp=278.62 | recomp+relu=276.18 | total=554.81 +- 0.03 ms | exact=30/30
+  [Unfused    full   b=11 PBS=25] decomp=278.62 | sml_relu=278.10 | lift=137.08 | total=693.80 +- 0.06 ms | exact=30/30
+  [REDsec-Seq full   b=11 PBS=31] bin=310.41 | and=285.55 | unbin=272.56 | total=868.53 +- 2.25 ms | exact=30/30
+  [TCDC       shift2 b= 9 PBS=14] decomp=224.17 | recomp+relu=166.66 | total=390.83 +- 0.02 ms | exact=30/30
+  [Unfused    shift2 b= 9 PBS=17] decomp=224.17 | sml_relu=167.74 | lift= 82.74 | total=474.65 +- 0.04 ms | exact=30/30
+  [REDsec-Seq shift2 b= 9 PBS=21] bin=253.55 | and=171.85 | unbin=164.11 | total=589.51 +- 0.03 ms | exact=30/30

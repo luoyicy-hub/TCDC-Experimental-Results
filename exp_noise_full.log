@@ -1,0 +1,56 @@
+
+=== [P0 EXP] Full Per-Primitive & Stratified 512-Input Noise Audit (P=512, Q=2^32, q=2048) ===
+  EncryptLG                | all_2x512    | Z_Q     | N=1024 | exact=1024/1024 | mean=      -0.0 | std=       3.1 | rms=       3.1 | max=       12
+  ModSwitch_Q_to_Q4        | all_2x512    | Z_{Q/4} | N=1024 | exact=1024/1024 | mean=     -65.8 | std=       6.5 | rms=      66.1 | max=       87
+  KSMS_Q_to_2048           | zero_1024    | Z_2048  | N=1024 | exact=1024/1024 | mean=      -0.5 | std=       5.7 | rms=       5.7 | max=       18
+  Compress_KSMS_Alg2L4     | all_u[-4,3]  | Z_2048  | N=1024 | exact=1024/1024 | mean=      -0.4 | std=       6.0 | rms=       6.0 | max=       19
+  Compress_KSMS_Alg2L4     | neg_u[-4,-1] | Z_2048  | N= 512 | exact= 512/512  | mean=      -0.3 | std=       6.0 | rms=       6.0 | max=       15
+  Compress_KSMS_Alg2L4     | zero_u0      | Z_2048  | N= 128 | exact= 128/128  | mean=      -1.0 | std=       5.8 | rms=       5.8 | max=       15
+  Compress_KSMS_Alg2L4     | pos_u[1,3]   | Z_2048  | N= 384 | exact= 384/384  | mean=      -0.2 | std=       6.2 | rms=       6.1 | max=       19
+  Fresh_LG_PBS_f4          | all_u[-4,3]  | Z_Q     | N=1024 | exact=1024/1024 | mean=    +562.7 | std=  114401.1 | rms=  114346.6 | max=   369440
+  Fresh_LG_PBS_f4          | neg_u[-4,-1] | Z_Q     | N= 512 | exact= 512/512  | mean=   -1702.3 | std=  119196.9 | rms=  119092.6 | max=   369440
+  Fresh_LG_PBS_f4          | zero_u0      | Z_Q     | N= 128 | exact= 128/128  | mean=   +2456.4 | std=   97329.7 | rms=   96979.9 | max=   349726
+  Fresh_LG_PBS_f4          | pos_u[1,3]   | Z_Q     | N= 384 | exact= 384/384  | mean=   +2951.6 | std=  113340.5 | rms=  113231.3 | max=   360631
+  -> Fresh PBS Torus std = 2.6636e-05 (2^-15.20) | rms = 2.6623e-05
+
+--- Full-Domain Stratified Activation Output Noise (Identical Inputs Across Backends) ---
+  TCDC_Shift2_L3           | all_512      | Z_Q     | N= 512 | exact= 512/512  | mean=  -16855.4 | std=  208058.1 | rms=  208537.1 | max=   871397
+  TCDC_Shift2_L3           | neg_256      | Z_Q     | N= 256 | exact= 256/256  | mean=  -20908.2 | std=  204248.7 | rms=  204918.9 | max=   593508
+  TCDC_Shift2_L3           | zero_1       | Z_Q     | N=   1 | exact=   1/1    | mean= +238343.0 | std=       0.0 | rms=  238343.0 | max=   238343
+  TCDC_Shift2_L3           | zero_256     | Z_Q     | N= 256 | exact= 256/256  | mean=   +5309.2 | std=  188100.7 | rms=  187808.1 | max=   524810
+  TCDC_Shift2_L3           | pos_255      | Z_Q     | N= 255 | exact= 255/255  | mean=  -13787.6 | std=  211951.5 | rms=  211984.3 | max=   871397
+  TCDC_Shift2_L3           | nonneg_256   | Z_Q     | N= 256 | exact= 256/256  | mean=  -12802.7 | std=  212121.6 | rms=  212093.6 | max=   871397
+  Unfused_Shift2_L3        | all_512      | Z_Q     | N= 512 | exact= 512/512  | mean=   -5467.2 | std=  200614.8 | rms=  200493.4 | max=   626083
+  Unfused_Shift2_L3        | neg_256      | Z_Q     | N= 256 | exact= 256/256  | mean=   -3581.1 | std=  191255.3 | rms=  190915.0 | max=   598448
+  Unfused_Shift2_L3        | zero_1       | Z_Q     | N=   1 | exact=   1/1    | mean=  +51240.0 | std=       0.0 | rms=   51240.0 | max=    51240
+  Unfused_Shift2_L3        | zero_256     | Z_Q     | N= 256 | exact= 256/256  | mean=  -15636.0 | std=  207164.1 | rms=  207349.5 | max=   567760
+  Unfused_Shift2_L3        | pos_255      | Z_Q     | N= 255 | exact= 255/255  | mean=   -7583.2 | std=  210296.5 | rms=  210020.7 | max=   626083
+  Unfused_Shift2_L3        | nonneg_256   | Z_Q     | N= 256 | exact= 256/256  | mean=   -7353.4 | std=  209915.9 | rms=  209634.6 | max=   626083
+  SeqBitwise_Shift2_L6     | all_512      | Z_Q     | N= 512 | exact= 512/512  | mean=   +2600.4 | std=  286148.7 | rms=  285880.9 | max=   841664
+  SeqBitwise_Shift2_L6     | neg_256      | Z_Q     | N= 256 | exact= 256/256  | mean=   +9476.7 | std=  292428.4 | rms=  292010.5 | max=   841664
+  SeqBitwise_Shift2_L6     | zero_1       | Z_Q     | N=   1 | exact=   1/1    | mean=  +85091.0 | std=       0.0 | rms=   85091.0 | max=    85091
+  SeqBitwise_Shift2_L6     | zero_256     | Z_Q     | N= 256 | exact= 256/256  | mean=  -10741.4 | std=  301923.7 | rms=  301524.8 | max=   879897
+  SeqBitwise_Shift2_L6     | pos_255      | Z_Q     | N= 255 | exact= 255/255  | mean=   -4626.3 | std=  280626.6 | rms=  280114.1 | max=   755151
+  SeqBitwise_Shift2_L6     | nonneg_256   | Z_Q     | N= 256 | exact= 256/256  | mean=   -4275.8 | std=  280132.0 | rms=  279617.0 | max=   755151
+  TCDC_Full_L4             | all_512      | Z_Q     | N= 512 | exact= 512/512  | mean=   -3604.3 | std=  239173.1 | rms=  238966.6 | max=   672283
+  TCDC_Full_L4             | neg_256      | Z_Q     | N= 256 | exact= 256/256  | mean=   +6113.7 | std=  244804.7 | rms=  244402.6 | max=   667533
+  TCDC_Full_L4             | zero_1       | Z_Q     | N=   1 | exact=   1/1    | mean=  +78461.0 | std=       0.0 | rms=   78461.0 | max=    78461
+  TCDC_Full_L4             | zero_256     | Z_Q     | N= 256 | exact= 256/256  | mean=   +5465.0 | std=  241545.9 | rms=  241135.6 | max=   671461
+  TCDC_Full_L4             | pos_255      | Z_Q     | N= 255 | exact= 255/255  | mean=  -13682.2 | std=  233867.9 | rms=  233809.6 | max=   672283
+  TCDC_Full_L4             | nonneg_256   | Z_Q     | N= 256 | exact= 256/256  | mean=  -13322.2 | std=  233479.9 | rms=  233404.0 | max=   672283
+  Unfused_Full_L4          | all_512      | Z_Q     | N= 512 | exact= 512/512  | mean=  -19576.8 | std=  238718.0 | rms=  239286.9 | max=   976563
+  Unfused_Full_L4          | neg_256      | Z_Q     | N= 256 | exact= 256/256  | mean=  -10808.8 | std=  234521.8 | rms=  234312.7 | max=   976563
+  Unfused_Full_L4          | zero_1       | Z_Q     | N=   1 | exact=   1/1    | mean=  +13314.0 | std=       0.0 | rms=   13314.0 | max=    13314
+  Unfused_Full_L4          | zero_256     | Z_Q     | N= 256 | exact= 256/256  | mean=  +16890.3 | std=  241465.3 | rms=  241584.4 | max=   562369
+  Unfused_Full_L4          | pos_255      | Z_Q     | N= 255 | exact= 255/255  | mean=  -28508.2 | std=  243447.6 | rms=  244636.6 | max=   834534
+  Unfused_Full_L4          | nonneg_256   | Z_Q     | N= 256 | exact= 256/256  | mean=  -28344.8 | std=  242983.9 | rms=  244159.7 | max=   834534
+  SeqBitwise_Full_L8       | all_512      | Z_Q     | N= 512 | exact= 512/512  | mean=  +18306.9 | std=  331688.7 | rms=  331869.9 | max=  1240308
+  SeqBitwise_Full_L8       | neg_256      | Z_Q     | N= 256 | exact= 256/256  | mean=  +16908.8 | std=  313252.6 | rms=  313097.1 | max=  1004670
+  SeqBitwise_Full_L8       | zero_1       | Z_Q     | N=   1 | exact=   1/1    | mean= -220944.0 | std=       0.0 | rms=  220944.0 | max=   220944
+  SeqBitwise_Full_L8       | zero_256     | Z_Q     | N= 256 | exact= 256/256  | mean=  -18229.4 | std=  359326.4 | rms=  359087.0 | max=  1012811
+  SeqBitwise_Full_L8       | pos_255      | Z_Q     | N= 255 | exact= 255/255  | mean=  +20648.7 | std=  350125.5 | rms=  350047.9 | max=  1240308
+  SeqBitwise_Full_L8       | nonneg_256   | Z_Q     | N= 256 | exact= 256/256  | mean=  +19704.9 | std=  349764.4 | rms=  349636.3 | max=  1240308
+
+--- Summary Noise Ratios (SeqBitwise / TCDC; theory sqrt(2) = 1.414x) ---
+  Shift-2 (L=6 vs L=3): All512 std=1.375x (rms=1.371x) | Neg256 std=1.432x | Pos255 std=1.324x | Zero256 std=1.605x
+  Full    (L=8 vs L=4): All512 std=1.387x (rms=1.389x) | Neg256 std=1.280x | Pos255 std=1.497x | Zero256 std=1.488x

@@ -1,0 +1,10 @@
+
+=== [P1 EXP] Modular f_P(x) vs Plain f_Z(x) Verification (force_shift0=true, backend=redsec_seq_full) ===
+  [img idx=40 true=0] ovf_fZ=339 | pred(fZ=0, fP=4, enc=4) | max|fP-fZ|=4005 | exact_fP=10/10 (max_err_fP=0, max_err_fZ=4005)
+    f_Z : [3317, -4176, -1495, -3561, -3021, -3272, -2204, -2878, -3575, -2781]
+    f_P : [10, -171, -128, 155, 250, -73, -36, 221, -235, 231]
+    enc : [10, -171, -128, 155, 250, -73, -36, 221, -235, 231]
+  [img idx=41 true=1] ovf_fZ=52 | pred(fZ=1, fP=7, enc=7) | max|fP-fZ|=2646 | exact_fP=10/10 (max_err_fP=0, max_err_fZ=2646)
+    f_Z : [-2725, 1433, -1305, -1125, -616, -1884, -1922, -784, -1109, -813]
+    f_P : [-79, 213, -24, 192, -104, 38, 168, 240, 183, 211]
+    enc : [-79, 213, -24, 192, -104, 38, 168, 240, 183, 211]

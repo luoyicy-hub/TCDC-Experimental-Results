@@ -1,0 +1,18 @@
+=== System & Cryptographic Setup ===
+  GPU          : NVIDIA GeForce RTX 4090 (SMs=128, using 128 CUDA streams)
+  TFHE Params  : n=500, N=1024, Bg=2^6, l_bk=4, w_ks=2, l_ks=8, P=512 (9-bit)
+  KeyGen time  : 2.284 s | GPU Init (BK->NTT) time: 0.017 s
+  VRAM (keys)  : 240.0 MB used (of 24082.9 MB total)
+=== Exhaustive Operator Verification (All 512 Signed Inputs [-256, 255], P=512, 128 streams) ===
+  [OP] TCDC_Fused   ReLU(mu)          | PBS=16 | Result: 512 / 512 (100.00%) | max_err=0 | time=27.81s
+  [OP] TCDC_Fused   ReLU(mu) >> 2     | PBS=14 | Result: 512 / 512 (100.00%) | max_err=0 | time=24.18s
+  [OP] TCDC_Fused   ReLU(mu) >> 4     | PBS=12 | Result: 512 / 512 (100.00%) | max_err=0 | time=20.79s
+  [OP] Unfused_Real ReLU(mu)          | PBS=20 | Result: 512 / 512 (100.00%) | max_err=0 | time=34.87s
+  [OP] Unfused_Real ReLU(mu) >> 2     | PBS=17 | Result: 512 / 512 (100.00%) | max_err=0 | time=29.41s
+  [OP] REDsec_Seq   ReLU(mu)          | PBS=25 | Result: 512 / 512 (100.00%) | max_err=0 | time=43.71s
+  [OP] REDsec_Seq   ReLU(mu) >> 2     | PBS=21 | Result: 512 / 512 (100.00%) | max_err=0 | time=36.42s
+
+=== Extended Precision Operator Spot Check (32 Boundary/Interior Inputs, P=2048, ReLU>>2) ===
+  [OP] TCDC_Fused   P=2048 ReLU>>2    | PBS=18 | Result: 32 / 32 (100.00%) | max_err=0
+  [OP] Unfused_Real P=2048 ReLU>>2    | PBS=22 | Result: 32 / 32 (100.00%) | max_err=0
+  [OP] REDsec_Seq   P=2048 ReLU>>2    | PBS=27 | Result: 32 / 32 (100.00%) | max_err=0

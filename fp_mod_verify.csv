@@ -1,0 +1,9 @@
+model,backend,img_idx,true_label,ovf_fZ,pred_fZ,pred_fP,pred_enc,exact_10d_fP,max_err_vs_fP,max_err_vs_fZ,max_fP_vs_fZ
+models/mnist_relu1024x3.tcdcbin,ptxt_only,40,0,339,0,4,-1,0,-1,-1,4005
+models/mnist_relu1024x3.tcdcbin,ptxt_only,41,1,52,1,7,-1,0,-1,-1,2646
+models/mnist_relu1024x3.tcdcbin,tcdc_full,40,0,339,0,4,4,10,0,4005,4005
+models/mnist_relu1024x3.tcdcbin,tcdc_full,41,1,52,1,7,7,10,0,2646,2646
+models/mnist_relu1024x3.tcdcbin,unfused_full,40,0,339,0,4,4,10,0,4005,4005
+models/mnist_relu1024x3.tcdcbin,unfused_full,41,1,52,1,7,7,10,0,2646,2646
+models/mnist_relu1024x3.tcdcbin,redsec_seq_full,40,0,339,0,4,4,10,0,4005,4005
+models/mnist_relu1024x3.tcdcbin,redsec_seq_full,41,1,52,1,7,7,10,0,2646,2646
